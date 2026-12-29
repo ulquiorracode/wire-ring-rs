@@ -38,6 +38,9 @@ jobs:
       - name: Verify #![no_std] Core Build
         run: cargo check --no-default-features -p wire-ring-core
 
+      - name: Verify wire-ring no_std Build
+        run: cargo check --no-default-features -p wire-ring
+
       - name: Smoke Test Benchmark Harness
         run: cargo bench --no-run
 
