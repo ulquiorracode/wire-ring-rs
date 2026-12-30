@@ -9,6 +9,7 @@ repository.workspace = true
 description = "Core #![no_std] lock-free algorithms, cache-padded atomics, and shadow sequence pointers for wire-ring"
 
 [dependencies]
+align-kit = { workspace = true }
 
 [features]
 default = []

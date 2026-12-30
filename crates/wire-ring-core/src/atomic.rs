@@ -1,15 +1,15 @@
 //! Cache-line padded atomic primitives preventing false sharing on multi-core CPUs.
 
+use align_kit::CachePadded;
 use core::sync::atomic::{AtomicUsize, Ordering};
 
-/// 64-byte L1 data cache-line padded `AtomicUsize`.
+/// Cache-line padded `AtomicUsize` (`64B` on `x86_64`, `128B` on `aarch64`) backed by [`align_kit::CachePadded`].
 ///
 /// Ensures the atomic integer occupies its own dedicated cache line, eliminating
 /// false sharing and cache-line invalidation traffic between producer and consumer cores.
-#[repr(align(64))]
 #[derive(Debug, Default)]
 pub struct CachePaddedAtomicUsize {
-    value: AtomicUsize,
+    value: CachePadded<AtomicUsize>,
 }
 
 impl CachePaddedAtomicUsize {
@@ -17,7 +17,7 @@ impl CachePaddedAtomicUsize {
     #[inline(always)]
     pub const fn new(val: usize) -> Self {
         Self {
-            value: AtomicUsize::new(val),
+            value: CachePadded::new(AtomicUsize::new(val)),
         }
     }
 
